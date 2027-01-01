@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ফটোকার্ড জেনারেটর | জামি'আ দারুল হাদীস আল-আরাবিয়া</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="mark">জামি'আ দারুল হাদীস আল-আরাবিয়া</div>
+      <h1>ফটোকার্ড জেনারেটর</h1>
+      <p>ছবি, নাম ও টাইটেল দিয়ে নিজের ফটোকার্ড তৈরি করুন</p>
+    </header>
+
+    <section class="workspace">
+      <form id="cardForm" class="panel">
+        <h2>আপনার তথ্য দিন</h2>
+
+        <label class="field-label" for="photo">আপনার ছবি</label>
+        <input id="photo" type="file" accept="image/png,image/jpeg,image/webp" required>
+        <p class="hint">পরিষ্কার, সামনের দিক থেকে তোলা ছবি ব্যবহার করুন।</p>
+
+        <label class="field-label" for="personName">নাম</label>
+        <input id="personName" type="text" maxlength="45" value="আবদুল্লাহ আল মামুন" placeholder="আপনার পূর্ণ নাম" required>
+
+        <label class="field-label" for="personTitle">টাইটেল / পদবি</label>
+        <input id="personTitle" type="text" maxlength="75" value="শিক্ষক, জামি'আ কমপ্লেক্স" placeholder="যেমন: শিক্ষক, জামি'আ কমপ্লেক্স" required>
+
+        <div class="crop-tools">
+          <label class="field-label" for="zoom">ছবির জুম</label>
+          <input id="zoom" type="range" min="1" max="2.5" value="1" step="0.05">
+          <label class="field-label" for="vertical">ছবির অবস্থান</label>
+          <input id="vertical" type="range" min="-100" max="100" value="0" step="1">
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="button" id="downloadBtn">PNG ডাউনলোড করুন</button>
+          <button class="secondary" type="reset" id="resetBtn">রিসেট</button>
+        </div>
+        <p id="status" class="status" aria-live="polite">ছবি আপলোড করে প্রিভিউ দেখুন।</p>
+      </form>
+
+      <section class="preview-panel">
+        <div class="preview-heading">
+          <h2>লাইভ প্রিভিউ</h2>
+          <span>ডাউনলোডের আগে দেখে নিন</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="cardCanvas" width="1370" height="1536" aria-label="তৈরি হওয়া ফটোকার্ড"></canvas>
+        </div>
+      </section>
+    </section>
+
+    <footer>আপনার ছবি এই ডিভাইসেই প্রসেস হয়; সার্ভারে আপলোড করা হয় না।</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
